@@ -1,0 +1,18 @@
+-- init.sql (run once)
+CREATE DATABASE IF NOT EXISTS student_db
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+USE student_db;
+
+CREATE TABLE IF NOT EXISTS students (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  course VARCHAR(50) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE USER IF NOT EXISTS 'labuser'@'localhost' IDENTIFIED BY 'StrongP@ssw0rd!';
+GRANT SELECT, INSERT, UPDATE, DELETE ON student_db.* TO 'labuser'@'localhost';
+FLUSH PRIVILEGES;
+-- End of init.sql
